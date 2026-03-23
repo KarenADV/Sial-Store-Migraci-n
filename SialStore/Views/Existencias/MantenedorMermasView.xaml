@@ -1,0 +1,151 @@
+﻿<Page
+    x:Class="SialStore.MantenedorMermasView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Mantenedor de Mermas / 2da Calidad"
+    Background="#FFF8F8F8">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <!-- Campos superiores -->
+            <RowDefinition Height="Auto" />
+            <!-- Stock / cantidad -->
+            <RowDefinition Height="*" />
+            <!-- DataGrid -->
+            <RowDefinition Height="Auto" />
+            <!-- Botones -->
+        </Grid.RowDefinitions>
+
+        <!--  🔹 Campos superiores  -->
+        <StackPanel
+            Margin="0,0,0,10"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"
+            Orientation="Horizontal">
+            <Label
+                Width="100"
+                VerticalAlignment="Center"
+                Content="Código interno" />
+            <TextBox
+                x:Name="txtCodigoInterno"
+                Width="120"
+                Margin="0,0,10,0" 
+                Style="{StaticResource FormTextBoxStyle}"
+                TextChanged="txtCodigo_TextChanged"/>
+
+            <Button
+                x:Name="btn_ayudades"
+                Width="130"
+                Margin="0,0,10,0"
+                Click="BtnAyudaDescripcion_Click"
+                Style="{StaticResource HelpButtonStyle}"
+                Content="Ayuda descripción" />
+
+            <Button
+                x:Name="btn_ayudamodelo"
+                Width="130"
+                Margin="0,0,10,0"
+                Click="BtnAyudaModeloColor_Click"
+                Style="{StaticResource HelpButtonStyle}"
+                Content="Ayuda mod./col." />
+        </StackPanel>
+
+        <!--  🔹 Stock, cantidad y tipo  -->
+        <StackPanel
+            Grid.Row="1"
+            Margin="0,0,0,10"
+            HorizontalAlignment="Left"
+            Orientation="Horizontal">
+            <Label
+                Width="100"
+                VerticalAlignment="Center"
+                Content="Stock producto" />
+            <TextBox
+                x:Name="txtStock"
+                Width="80"
+                Margin="0,0,10,0"
+                IsReadOnly="True" 
+                Style="{StaticResource FormTextBoxStyle}"/>
+
+            <Label
+                Width="70"
+                VerticalAlignment="Center"
+                Content="Cantidad" />
+            <TextBox
+                x:Name="txtCantidad"
+                Width="80"
+                Margin="0,0,10,0" 
+                Style="{StaticResource FormTextBoxStyle}"
+                TextChanged="txtCantidad_TextChanged"/>
+
+            <Label
+                Width="50"
+                VerticalAlignment="Center"
+                Content="Tipo" />
+            <ComboBox
+                x:Name="cmbTipo"
+                Width="150"
+                Margin="0,0,10,0" 
+                Style="{StaticResource FormComboBoxStyle}"/>
+        </StackPanel>
+
+        <!--  🔹 DataGrid  -->
+        <DataGrid
+            x:Name="dgMermas"
+            Grid.Row="2"
+            Margin="0,0,0,10"
+            AlternatingRowBackground="#FFEFEFEF"
+            AutoGenerateColumns="False"
+            CanUserAddRows="False"
+            HeadersVisibility="Column"
+            IsReadOnly="True"
+            SelectionMode="Single">
+            <DataGrid.Columns>
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding correlativo}"
+                    Header="Correlativo" />
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding codigoLocal}"
+                    Header="Código Local" />
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding sku}"
+                    Header="SKU" />
+                <DataGridTextColumn
+                    Width="*"
+                    Binding="{Binding cantidad}"
+                    Header="Cantidad" />
+                <DataGridTextColumn
+                    Header="Tipo Merma"
+                    Binding="{Binding tipo}"  
+                    Width="200"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!--  🔹 Botones  -->
+        <StackPanel
+            Grid.Row="3"
+            HorizontalAlignment="Right"
+            Orientation="Horizontal">
+            <Button
+                x:Name="btn_guardar"
+                Width="100"
+                Margin="5"
+                Click="BtnGuardar_Click"
+                Style="{StaticResource SaveButtonStyle}"
+                Content="Guardar" />
+            <Button
+                x:Name="btn_cerrar"
+                Width="100"
+                Margin="5"
+                Click="BtnCerrar_Click"
+                Style="{StaticResource CloseButtonStyle}"
+                Content="Cerrar" />
+
+        </StackPanel>
+    </Grid>
+</Page>
+

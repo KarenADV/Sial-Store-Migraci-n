@@ -1,0 +1,271 @@
+﻿<Page
+    x:Class="SialStore.ConsultaMovimientoDeUnProductoView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+    Title="Consulta Movimientos"
+    Background="{StaticResource MainBackgroundBrush}">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <!--  Título  -->
+            <RowDefinition Height="Auto" />
+            <!--  Label nombre producto  -->
+            <RowDefinition Height="Auto" />
+            <!--  Filtros  -->
+            <RowDefinition Height="*" />
+            <!--  Grilla  -->
+            <RowDefinition Height="Auto" />
+            <!--  Botones  -->
+        </Grid.RowDefinitions>
+
+
+
+        <!--  Título  -->
+        <TextBlock
+            Grid.Row="0"
+            Margin="0,0,0,6"
+            Style="{StaticResource FormTitle}"
+            Text="Consulta Movimientos de un Producto por rango de fecha" />
+
+
+        <Label
+            x:Name="lblNombreProducto"
+            Grid.Row="1"
+            Margin="0,0,0,10"
+            HorizontalAlignment="Center"
+            Content="Producto no seleccionado"
+            FontSize="14"
+            FontWeight="Bold"
+            Foreground="DarkBlue" />
+
+        <Border
+            Grid.Row="2"
+            Grid.ColumnSpan="2"
+            Margin="0,10,0,10"
+            Style="{StaticResource StandardFormContainer}">
+            <Grid Grid.Row="2" Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+
+
+                    <ColumnDefinition Width="Auto"/>
+                    <!--  Botón  -->
+                </Grid.ColumnDefinitions>
+
+                <Grid Grid.Column="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- ░░ CÓDIGO ░░ -->
+                    <StackPanel Grid.Column="0" Width="130" Margin="5,0" VerticalAlignment="Center">
+                        <TextBlock Style="{StaticResource FormLabel}" Text="Código:" Margin="0,0,0,2"/>
+                        <TextBox
+                            x:Name="txtCodigo"
+                            Width="120"
+                            Style="{StaticResource FormTextBoxStyle}"
+                            TextChanged="txtCodigo_TextChanged" HorizontalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- ░░ DESDE ░░ -->
+                    <StackPanel Grid.Column="1" Width="150" Margin="5,0" VerticalAlignment="Center">
+                        <TextBlock Style="{StaticResource FormLabel}" Text="Desde:" Margin="0,0,0,2"/>
+                        <DatePicker
+                            x:Name="dpDesde"
+                            Width="150"
+                            SelectedDate="{x:Static sys:DateTime.Now}"
+                            Style="{StaticResource FormDatePickerStyle}" HorizontalAlignment="Left"/>
+                    </StackPanel>
+
+                    <!-- ░░ HASTA ░░ -->
+                    <StackPanel Grid.Column="2" Width="180" Margin="5,0" VerticalAlignment="Center">
+                        <TextBlock Style="{StaticResource FormLabel}" Text="Hasta:" Margin="0,0,0,2"/>
+                        <DatePicker
+                            x:Name="dpHasta"
+                            Width="150"
+                            SelectedDate="{x:Static sys:DateTime.Now}"
+                            Style="{StaticResource FormDatePickerStyle}" HorizontalAlignment="Left"/>
+                    </StackPanel>
+
+
+                    <!--  ComboBox  -->
+                    <StackPanel
+                            Grid.Column="3"
+                            Height="38"
+                            
+                            VerticalAlignment="Top"
+                            Orientation="Horizontal" Margin="0,15,0,0" HorizontalAlignment="Center">
+                        <ComboBox
+                                x:Name="cbBusquedas2"
+                                Width="123"
+                                SelectionChanged="cbBusquedas_SelectionChanged"
+                                Style="{StaticResource StyledSearchComboBox}" Margin="0,0,0,0" VerticalAlignment="Bottom" HorizontalAlignment="Center">
+
+                            <ComboBoxItem
+                                Content="Buscar por"
+                                IsSelected="True"
+                                Tag="0" />
+
+                            <!--  Opciones reales  -->
+                            <ComboBoxItem Content="Barra" Tag="1" />
+                            <ComboBoxItem Content="Descripción" Tag="2" />
+                            <ComboBoxItem Content="Modelo" Tag="3" />
+                        </ComboBox>
+                    </StackPanel>
+                </Grid>
+                <!--  Botón  -->
+                <!--  Botones Consultar + Exportar  -->
+                <StackPanel
+                        Grid.Column="1"
+                        Height="39"
+                        VerticalAlignment="Bottom"
+                        Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,1,0,5">
+                    <Button Click="BtnConsultar_Click" Style="{StaticResource ConsultarButtonStyle}"
+                            Margin="5,0,5,0"
+                            VerticalAlignment="Bottom" />
+                    <Button x:Name="btn_exportar"
+                            Click="BtnExportarExcel_Click" 
+                            Style="{StaticResource ExcelButtonStyle}" 
+                            Margin="5,5,5,0" 
+                            IsEnabled="False"
+                            VerticalAlignment="Bottom" />
+                </StackPanel>
+
+            </Grid>
+
+        </Border>
+
+
+
+
+        <!--  DataGrid  -->
+        <DataGrid
+            x:Name="dgMovimientos"
+            Grid.Row="3"
+            Margin="0,0,0,10"
+            AutoGenerateColumns="False"
+            CanUserResizeColumns="True"
+            HeadersVisibility="Column"
+            IsReadOnly="True"
+            MinRowHeight="30"
+            ScrollViewer.HorizontalScrollBarVisibility="Auto"
+            ScrollViewer.VerticalScrollBarVisibility="Auto"
+            Style="{StaticResource DataGridStandardStyle}">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn
+                    Width="200"
+                    Binding="{Binding glosamov}"
+                    Header="Glosa Mov" />
+                <DataGridTextColumn
+                    Width="80"
+                    Binding="{Binding codEmpMe}"
+                    Header="Cod Emp" />
+                <DataGridTextColumn
+                    Width="80"
+                    Binding="{Binding codLocMe}"
+                    Header="Cod Loc" />
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding codIntMe}"
+                    Header="Cod Interno" />
+                <DataGridTextColumn
+                    Width="80"
+                    Binding="{Binding codBodMe}"
+                    Header="Cod Bodega" />
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding fecMovMe}"
+                    Header="Fecha Mov" />
+                <DataGridTextColumn
+                    Width="80"
+                    Binding="{Binding tipMovMe}"
+                    Header="Tipo Mov" />
+                <DataGridTextColumn
+                    Width="80"
+                    Binding="{Binding nroMovMe}"
+                    Header="Nro Mov" />
+                <DataGridTextColumn
+                    Width="80"
+                    Binding="{Binding tipDocMe}"
+                    Header="Tipo Doc" />
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding nroDocMe}"
+                    Header="Nro Doc" />
+                <DataGridTextColumn
+                    Width="80"
+                    Binding="{Binding estadoMe}"
+                    Header="Estado" />
+                <DataGridTextColumn
+                    Width="80"
+                    Binding="{Binding canMovMe}"
+                    Header="Cantidad" />
+                <DataGridTextColumn
+                    Width="80"
+                    Binding="{Binding ctoMovMe}"
+                    Header="Cto Mov" />
+                <DataGridTextColumn
+                    Width="80"
+                    Binding="{Binding preMovMe}"
+                    Header="Precio" />
+                <DataGridTextColumn
+                    Width="80"
+                    Binding="{Binding origenMe}"
+                    Header="Origen" />
+                <DataGridTextColumn
+                    Width="80"
+                    Binding="{Binding destinoMe}"
+                    Header="Destino" />
+                <DataGridTextColumn
+                    Width="80"
+                    Binding="{Binding terminalMe}"
+                    Header="Terminal" />
+                <DataGridTextColumn
+                    Width="100"
+                    Binding="{Binding transaccionMe}"
+                    Header="Transacción" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!--  Botones Exportar / Cerrar  -->
+        <StackPanel
+            Grid.Row="4"
+            Margin="0,5,0,0"
+            HorizontalAlignment="Right"
+            Orientation="Horizontal">
+
+            <Button
+                x:Name="btnCerrar"
+                Click="btnCerrar_Click"
+                Content="Cerrar"
+                Style="{StaticResource CloseButtonStyle}" />
+        </StackPanel>
+
+        <!--  Loading  -->
+        <Grid
+            x:Name="LoadingIndicatorPanel"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            Background="#80000000"
+            Visibility="Collapsed">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <ProgressBar
+                    Width="200"
+                    Height="20"
+                    IsIndeterminate="True" />
+                <TextBlock
+                    Margin="0,10,0,0"
+                    HorizontalAlignment="Center"
+                    FontSize="16"
+                    Foreground="White"
+                    Text="Cargando..." />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Page>

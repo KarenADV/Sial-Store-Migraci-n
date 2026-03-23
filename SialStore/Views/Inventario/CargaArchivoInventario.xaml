@@ -1,0 +1,145 @@
+﻿<Page
+    x:Class="SialStore.Views.Inventario.CargaArchivoInventario"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:SialStore.Views.Inventario"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="CargaArchivoInventario"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    Background="{StaticResource MainBackgroundBrush}"
+    mc:Ignorable="d">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <!--  Título  -->
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+
+            <!--  Botones  -->
+        </Grid.RowDefinitions>
+
+        <!--  TÍTULO SUPERIOR  -->
+        <TextBlock
+            Grid.Row="0"
+            Margin="0,0,0,20"
+            HorizontalAlignment="Left"
+            Style="{StaticResource FormTitle}"
+            Text="Carga Archivo Inventario" />
+
+        <GroupBox 
+         Grid.Row="1"
+         Header="Datos Proceso"
+         Style="{StaticResource FormGroupBox}">
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- ============================= -->
+                <!-- TIPO ARCHIVO A PROCESAR -->
+                <!-- ============================= -->
+                <GroupBox Header="Tipo Archivo a Procesar"
+                  Grid.Row="0"
+                  Grid.Column="0"
+                  Style="{StaticResource FormGroupBox}">
+
+                    <StackPanel>
+                        <RadioButton Content="Archivo Texto"
+                             GroupName="TipoArchivo"
+                             Margin="0,5"
+                             Style="{StaticResource FormRadioButton}"/>
+                        <RadioButton Content="Archivo Excel"
+                             GroupName="TipoArchivo"
+                             Margin="0,5"
+                             Style="{StaticResource FormRadioButton}"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- ============================= -->
+                <!-- ESTRUCTURA ARCHIVO -->
+                <!-- ============================= -->
+                <GroupBox Header="Estructura Archivo"
+                  Grid.Row="0"
+                  Grid.Column="1"
+                  Style="{StaticResource FormGroupBox}" Margin="15,0,-22,10">
+
+                    <StackPanel>
+                        <RadioButton Content="Solo Barra"
+                             GroupName="Estructura"
+                             Margin="0,5"
+                             Style="{StaticResource FormRadioButton}"/>
+                        <RadioButton Content="Barra, Cantidad"
+                             GroupName="Estructura"
+                             Margin="0,5"
+                             Style="{StaticResource FormRadioButton}"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <!-- ============================= -->
+                <!-- ARCHIVO A PROCESAR -->
+                <!-- ============================= -->
+                <Grid Grid.Row="1"
+              Grid.ColumnSpan="2"
+              Margin="0,0,0,15">
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="300"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Text="Archivo a Procesar"
+                       VerticalAlignment="Center"
+                       Margin="0,0,10,0"
+                       Style="{StaticResource FormLabel}"/>
+
+                    <TextBox Grid.Column="1"
+                     Height="24"
+                     Margin="0,0,10,0"/>
+
+                    <Button 
+                    Click="BtnBuscar_Click"
+                    Grid.Column="2"
+                    Padding="10,3"
+                    Style="{StaticResource BuscarIconButtonStyle}"/>
+                </Grid>
+
+                <!-- ============================= -->
+                <!-- BOTÓN CARGA -->
+                <!-- ============================= -->
+                <Button 
+                Click="BtnCargar_Click"
+                Grid.Row="2"
+                Grid.ColumnSpan="2"
+                Content="Cargar Información"
+                HorizontalAlignment="Left"
+                IsEnabled="False"
+                Style="{StaticResource NavButtonStyle}"/>
+
+                <!-- ============================= -->
+                <!-- BOTÓN CERRAR -->
+                <!-- ============================= -->
+
+            </Grid>
+
+        </GroupBox>
+        <Button 
+            Click="BtnCerrar_Click"
+            Grid.Row="2"
+            HorizontalAlignment="Right"
+            Margin="0,337,28,-9"
+                Style="{StaticResource CloseButtonStyle}" Grid.RowSpan="2"/>
+    </Grid>
+</Page>

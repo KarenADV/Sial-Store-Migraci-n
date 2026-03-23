@@ -1,0 +1,832 @@
+﻿<Window
+    x:Class="SialStore.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:iconPacks="clr-namespace:MahApps.Metro.IconPacks;assembly=MahApps.Metro.IconPacks.Material"
+    xmlns:mahIcon="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:mdIcon="http://materialdesigninxaml.net/winfx/xaml/iconpacks"
+    Title="BackOffice - Panel de Administración"
+    Width="1400"
+    Height="820"
+    Background="#F9FAFB"
+    WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <!--  🎨 Paleta de colores actualizada  -->
+        <Color x:Key="ColorPrimary">#1E3A8A</Color>
+        <Color x:Key="ColorPrimaryLight">#2563EB</Color>
+        <Color x:Key="ColorAccent">#FACC15</Color>
+        <Color x:Key="ColorAccentLight">#FDE68A</Color>
+        <Color x:Key="ColorAction">#F97316</Color>
+        <Color x:Key="ColorActionLight">#FB923C</Color>
+        <Color x:Key="ColorNeutral">#E5E7EB</Color>
+        <Color x:Key="ColorTextDark">#111827</Color>
+        <Color x:Key="ColorGray">#6B7280</Color>
+
+        <!--  🎨 Brushes  -->
+        <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource ColorPrimary}" />
+        <SolidColorBrush x:Key="PrimaryLightBrush" Color="{StaticResource ColorPrimaryLight}" />
+        <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource ColorAccent}" />
+        <SolidColorBrush x:Key="AccentLightBrush" Color="{StaticResource ColorAccentLight}" />
+        <SolidColorBrush x:Key="ActionBrush" Color="{StaticResource ColorAction}" />
+        <SolidColorBrush x:Key="ActionLightBrush" Color="{StaticResource ColorActionLight}" />
+        <SolidColorBrush x:Key="NeutralBrush" Color="{StaticResource ColorNeutral}" />
+        <SolidColorBrush x:Key="GrayBrush" Color="{StaticResource ColorGray}" />
+        <SolidColorBrush x:Key="TextBrush" Color="{StaticResource ColorTextDark}" />
+        <SolidColorBrush x:Key="PanelBackground" Color="#FFFFFF" />
+        <SolidColorBrush x:Key="MainBackground" Color="#F9FAFB" />
+
+        <!--  Sombra suave  -->
+        <DropShadowEffect
+            x:Key="SoftShadow"
+            BlurRadius="10"
+            Opacity="0.1"
+            ShadowDepth="0" />
+
+        <!--  Botones del menú lateral  -->
+        <Style x:Key="NavButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="40" />
+            <Setter Property="Margin" Value="6,3" />
+            <Setter Property="Padding" Value="12,6" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Cursor" Value="Hand" />
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border
+                            x:Name="bd"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            CornerRadius="8">
+                            <ContentPresenter Margin="6,0" VerticalAlignment="Center" />
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+                            <!--  Hover  -->
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#F3F4F6" />
+                                <Setter Property="Foreground" Value="{StaticResource PrimaryLightBrush}" />
+                            </Trigger>
+
+                            <!--  Clic momentáneo  -->
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#E0E7FF" />
+                                <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}" />
+                            </Trigger>
+
+                            <!--  Estado activo permanente  -->
+                            <Trigger Property="Tag" Value="Active">
+                                <Setter TargetName="bd" Property="Background" Value="#E0E7FF" />
+                                <!--  Azul claro  -->
+                                <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}" />
+                                <Setter Property="FontWeight" Value="Bold" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!--  Resalta Modulo expandido  -->
+        <Style x:Key="NavExpanderStyle" TargetType="Expander">
+
+            <Setter Property="FontSize" Value="14" />
+
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="2" />
+
+            <Style.Triggers>
+                <!--  Cuando el Expander está abierto  -->
+                <Trigger Property="IsExpanded" Value="True">
+                    <Setter Property="Foreground" Value="{StaticResource PrimaryLightBrush}" />
+                    <Setter Property="Background" Value="#F3F4F6" />
+
+                </Trigger>
+
+                <!--  Cuando el mouse está sobre el encabezado  -->
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="{StaticResource PrimaryLightBrush}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="264" />
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+
+        <!--  📁 Panel lateral  -->
+        <Border
+            Grid.Column="0"
+            Background="#FFFFFF"
+            BorderBrush="#E5E7EB"
+            BorderThickness="0,0,1,0"
+            Effect="{StaticResource SoftShadow}">
+            <DockPanel>
+                <!--  Logo  -->
+                <StackPanel
+                    Margin="20"
+                    VerticalAlignment="Center"
+                    DockPanel.Dock="Top"
+                    Orientation="Horizontal">
+                    <Ellipse
+                        Width="60"
+                        Height="60"
+                        VerticalAlignment="Center"
+                        Stroke="{StaticResource PrimaryBrush}"
+                        StrokeThickness="1.5">
+                        <Ellipse.Fill>
+                            <ImageBrush ImageSource="/Assets/logo_advicom.png" Stretch="Uniform">
+                                <ImageBrush.Transform>
+                                    <ScaleTransform ScaleX="0.9" ScaleY="0.9" />
+                                </ImageBrush.Transform>
+                            </ImageBrush>
+                        </Ellipse.Fill>
+                    </Ellipse>
+
+                    <StackPanel Margin="15,0,0,0" VerticalAlignment="Center">
+                        <TextBlock
+                            FontSize="22"
+                            FontWeight="Bold"
+                            Foreground="{StaticResource PrimaryBrush}"
+                            Text="BackOffice" />
+                        <TextBlock
+                            FontSize="14"
+                            Foreground="{StaticResource GrayBrush}"
+                            Text="Administración" />
+                    </StackPanel>
+                </StackPanel>
+
+
+                <Separator Margin="12" Foreground="#E5E7EB" />
+
+                <!--  Navegación lateral  -->
+                <ScrollViewer
+                    Background="Transparent"
+                    HorizontalScrollBarVisibility="Disabled"
+                    VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="6">
+                        <Button
+                            x:Name="btn_inicio"
+                            Click="btn_inicio_Click"
+                            Content="🏠  Inicio"
+                            Style="{StaticResource NavButtonStyle}" />
+
+                        <!--  Expander Mantención / Consulta  -->
+                        <Expander IsExpanded="False" Style="{StaticResource NavExpanderStyle}">
+                            <Expander.Header>
+                                <StackPanel Orientation="Horizontal">
+                                    <iconPacks:PackIconMaterial
+                                        Width="16"
+                                        Height="16"
+                                        Foreground="{StaticResource PrimaryBrush}"
+                                        Kind="ToolboxOutline" />
+                                    <TextBlock VerticalAlignment="Center" Text="  Mantención / Consulta" />
+                                </StackPanel>
+                            </Expander.Header>
+                            <StackPanel Margin="10,4,0,4">
+                                <Button Click="Clientes_Click" Style="{StaticResource NavButtonStyle}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <iconPacks:PackIconMaterial
+                                            Width="16"
+                                            Height="16"
+                                            Foreground="{StaticResource PrimaryBrush}"
+                                            Kind="AccountGroupOutline" />
+                                        <TextBlock VerticalAlignment="Center" Text="  Clientes" />
+                                    </StackPanel>
+                                </Button>
+                                <Button Click="Button_Click_1" Style="{StaticResource NavButtonStyle}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <mahIcon:PackIconModern
+                                            Width="16"
+                                            Height="16"
+                                            Foreground="{StaticResource PrimaryBrush}"
+                                            Kind="Monitor" />
+                                        <TextBlock VerticalAlignment="Center" Text="  Terminales POS" />
+                                    </StackPanel>
+                                </Button>
+                                <Button Click="Vendedores_Click" Style="{StaticResource NavButtonStyle}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <iconPacks:PackIconMaterial
+                                            Width="16"
+                                            Height="16"
+                                            Foreground="{StaticResource PrimaryBrush}"
+                                            Kind="AccountTie" />
+                                        <TextBlock VerticalAlignment="Center" Text="  Vendedores" />
+                                    </StackPanel>
+                                </Button>
+                                <Button Click="Locales_Click" Style="{StaticResource NavButtonStyle}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <iconPacks:PackIconMaterial
+                                            Width="16"
+                                            Height="16"
+                                            Foreground="{StaticResource PrimaryBrush}"
+                                            Kind="Store" />
+                                        <TextBlock VerticalAlignment="Center" Text="  Locales" />
+                                    </StackPanel>
+                                </Button>
+                                <Button Click="FormasPago_Click" Style="{StaticResource NavButtonStyle}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <iconPacks:PackIconMaterial
+                                            Width="16"
+                                            Height="16"
+                                            Foreground="{StaticResource PrimaryBrush}"
+                                            Kind="CreditCardOutline" />
+                                        <TextBlock VerticalAlignment="Center" Text="  Formas de Pago" />
+                                    </StackPanel>
+                                </Button>
+                                <Button Click="Productos_Click" Style="{StaticResource NavButtonStyle}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <iconPacks:PackIconMaterial
+                                            Width="16"
+                                            Height="16"
+                                            Foreground="{StaticResource PrimaryBrush}"
+                                            Kind="CubeOutline" />
+                                        <TextBlock VerticalAlignment="Center" Text="  Productos y Precios" />
+                                    </StackPanel>
+                                </Button>
+                                <Button Click="Producto_Click" Style="{StaticResource NavButtonStyle}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <iconPacks:PackIconMaterial
+                                            Width="16"
+                                            Height="16"
+                                            Foreground="{StaticResource PrimaryBrush}"
+                                            Kind="ShoppingOutline" />
+                                        <TextBlock VerticalAlignment="Center" Text="  Producto" />
+                                    </StackPanel>
+                                </Button>
+
+                            </StackPanel>
+                        </Expander>
+
+                        <!--  Expander eCommerce  -->
+                        <Expander IsExpanded="False" Style="{StaticResource NavExpanderStyle}">
+                            <Expander.Header>
+                                <StackPanel Orientation="Horizontal">
+                                    <iconPacks:PackIconMaterial
+                                        Width="16"
+                                        Height="16"
+                                        Foreground="{StaticResource PrimaryBrush}"
+                                        Kind="CartOutline" />
+                                    <TextBlock VerticalAlignment="Center" Text="  Ordenes eCommerce" />
+                                </StackPanel>
+                            </Expander.Header>
+
+                            <StackPanel Margin="10,4,0,4">
+                                <Button Style="{StaticResource NavButtonStyle}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <iconPacks:PackIconMaterial
+                                            Width="16"
+                                            Height="16"
+                                            Foreground="{StaticResource PrimaryBrush}"
+                                            Kind="CogOutline" />
+                                        <TextBlock VerticalAlignment="Center" Text="  Gestionar" />
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                        </Expander>
+                        <!--  Expander Pedidos  -->
+                        <Expander IsExpanded="False" Style="{StaticResource NavExpanderStyle}">
+                            <Expander.Header>
+                                <StackPanel Orientation="Horizontal">
+                                    <!--  Ícono Pedidos  -->
+                                    <iconPacks:PackIconMaterial
+                                        Width="16"
+                                        Height="16"
+                                        Foreground="{StaticResource PrimaryBrush}"
+                                        Kind="ClipboardText" />
+                                    <TextBlock VerticalAlignment="Center" Text="  Pedidos" />
+                                </StackPanel>
+                            </Expander.Header>
+
+                            <StackPanel Margin="10,4,0,4">
+                                <Button Click="Button_Click_2" Style="{StaticResource NavButtonStyle}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <!--  Ícono Consultar  -->
+                                        <iconPacks:PackIconMaterial
+                                            Width="16"
+                                            Height="16"
+                                            Foreground="{StaticResource PrimaryBrush}"
+                                            Kind="Magnify" />
+                                        <TextBlock VerticalAlignment="Center" Text="  Consultar" />
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+
+                        </Expander>
+                        <!--  Expander Existencia  -->
+                        <Expander IsExpanded="False" Style="{StaticResource NavExpanderStyle}">
+                            <Expander.Header>
+                                <StackPanel Orientation="Horizontal">
+                                    <!--  Ícono Existencias  -->
+                                    <iconPacks:PackIconMaterial
+                                        Width="16"
+                                        Height="16"
+                                        Foreground="{StaticResource PrimaryBrush}"
+                                        Kind="Storefront" />
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        Foreground="{Binding RelativeSource={RelativeSource AncestorType=Expander}, Path=Foreground}"
+                                        Text="  Existencias" />
+
+                                </StackPanel>
+                            </Expander.Header>
+
+                            <StackPanel Margin="10,4,0,4">
+                                <Button Click="Button_Click_3" Style="{StaticResource NavButtonStyle}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <!--  Ícono Consulta de saldos  -->
+                                        <iconPacks:PackIconMaterial
+                                            Width="16"
+                                            Height="16"
+                                            Foreground="{StaticResource PrimaryBrush}"
+                                            Kind="ClipboardList" />
+                                        <TextBlock VerticalAlignment="Center" Text="  Consulta de saldos" />
+                                    </StackPanel>
+
+                                </Button>
+                                <Button
+                                    Height="61"
+                                    Click="Button_Click_4"
+                                    Style="{StaticResource NavButtonStyle}">
+                                    <StackPanel Height="55">
+                                        <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                                            <iconPacks:PackIconMaterial
+                                                Width="16"
+                                                Height="16"
+                                                Foreground="{StaticResource PrimaryBrush}"
+                                                Kind="History" />
+                                            <TextBlock
+                                                Width="145"
+                                                Height="65"
+                                                Margin="4,0,0,0"
+                                                VerticalAlignment="Center"
+                                                TextWrapping="Wrap">
+                                                <Run Text="Consulta movimientos " />
+                                                <LineBreak />
+                                                <Run Text="  de un producto por" />
+                                                <LineBreak />
+                                                <Run Text="     rango de fecha" />
+                                            </TextBlock>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Button>
+                                <Button Click="Button_Click_VentaCruzada" Style="{StaticResource NavButtonStyle}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <!--  Ícono Venta cruzada  -->
+                                        <iconPacks:PackIconMaterial
+                                            Width="16"
+                                            Height="16"
+                                            Foreground="{StaticResource PrimaryBrush}"
+                                            Kind="Handshake" />
+                                        <TextBlock VerticalAlignment="Center" Text="  Venta cruzada" />
+                                    </StackPanel>
+                                </Button>
+                                <Button Click="Button_Click_Mermas" Style="{StaticResource NavButtonStyle}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <!--  Ícono Mermas  -->
+                                        <iconPacks:PackIconMaterial
+                                            Width="16"
+                                            Height="16"
+                                            Foreground="{StaticResource PrimaryBrush}"
+                                            Kind="DeleteSweep" />
+                                        <TextBlock VerticalAlignment="Center" Text="  Mermas" />
+                                    </StackPanel>
+                                </Button>
+
+                                <Button
+                                    Height="61"
+                                    Click="Button_Click_5"
+                                    Style="{StaticResource NavButtonStyle}">
+                                    <StackPanel Height="55">
+                                        <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                                            <iconPacks:PackIconMaterial
+                                                Width="16"
+                                                Height="16"
+                                                Foreground="{StaticResource PrimaryBrush}"
+                                                Kind="TrendingDown" />
+                                            <TextBlock
+                                                Width="145"
+                                                Height="37"
+                                                Margin="4,0,0,0"
+                                                VerticalAlignment="Center"
+                                                TextWrapping="Wrap">
+                                                <Run Text="Informe de productos " />
+                                                <LineBreak />
+                                                <Run Text="  con stock negativo" />
+                                                <LineBreak />
+                                            </TextBlock>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Button>
+                                <Button
+                                    Height="61"
+                                    Click="Button_Click_6"
+                                    Style="{StaticResource NavButtonStyle}">
+                                    <StackPanel Height="55">
+                                        <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+                                            <iconPacks:PackIconMaterial
+                                                Width="16"
+                                                Height="16"
+                                                Foreground="{StaticResource PrimaryBrush}"
+                                                Kind="CalendarMonth" />
+                                            <TextBlock
+                                                Width="145"
+                                                Height="37"
+                                                Margin="4,0,0,0"
+                                                VerticalAlignment="Center"
+                                                TextWrapping="Wrap">
+                                                <Run Text="Informe de saldos " />
+                                                <LineBreak />
+                                                <Run Text="  a una fecha" />
+                                                <LineBreak />
+                                            </TextBlock>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Button>
+
+                            </StackPanel>
+                        </Expander>
+                        <Expander IsExpanded="False" Style="{StaticResource NavExpanderStyle}">
+                            <Expander.Header>
+                                <StackPanel Orientation="Horizontal">
+                                    <iconPacks:PackIconMaterial
+                                        Width="16"
+                                        Height="16"
+                                        Foreground="{StaticResource PrimaryBrush}"
+                                        Kind="PackageVariantClosed" />
+                                    <TextBlock
+                                        VerticalAlignment="Center"
+                                        Foreground="{Binding RelativeSource={RelativeSource AncestorType=Expander}, Path=Foreground}"
+                                        Text="  Inventario" />
+                                </StackPanel>
+                            </Expander.Header>
+
+                            <!--  Contenido del Expander principal  -->
+                            <StackPanel Margin="10,4,0,4">
+                                <Expander
+                                    Background="Transparent"
+                                    FontSize="13"
+                                    Foreground="{StaticResource PrimaryBrush}"
+                                    Header="Informes"
+                                    IsExpanded="False"
+                                    Style="{StaticResource NavExpanderStyle}">
+
+                                    <StackPanel Margin="10,4,0,4">
+                                        <Button Click="Button_InformeSaldos" Style="{StaticResource NavButtonStyle}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <iconPacks:PackIconMaterial
+                                                    Width="16"
+                                                    Height="16"
+                                                    Foreground="{StaticResource PrimaryBrush}"
+                                                    Kind="ClipboardList" />
+                                                <TextBlock
+                                                    Width="145"
+                                                    Height="37"
+                                                    TextWrapping="Wrap">
+                                                    <Run Text="Informe de saldos" />
+                                                    <LineBreak />
+                                                    <Run Text="  respaldados" />
+                                                    <LineBreak />
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </Button>
+                                        <Button Click="Button_InformeFolios" Style="{StaticResource NavButtonStyle}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <iconPacks:PackIconMaterial
+                                                    Width="16"
+                                                    Height="16"
+                                                    Foreground="{StaticResource PrimaryBrush}"
+                                                    Kind="ClipboardList" />
+                                                <TextBlock
+                                                    Width="145"
+                                                    Height="37"
+                                                    TextWrapping="Wrap">
+                                                    <Run Text="Informe de folios" />
+                                                    <LineBreak />
+                                                    <Run Text="  en inventario" />
+                                                    <LineBreak />
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </Button>
+                                        <Button Click="Button_InformeDiferencias" Style="{StaticResource NavButtonStyle}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <iconPacks:PackIconMaterial
+                                                    Width="16"
+                                                    Height="16"
+                                                    Foreground="{StaticResource PrimaryBrush}"
+                                                    Kind="ClipboardList" />
+                                                <TextBlock
+                                                    Width="145"
+                                                    Height="37"
+                                                    TextWrapping="Wrap">
+                                                    <Run Text="Informe de diferencias" />
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </Button>
+                                        <Button Click="Button_InfTomaInventarios" Style="{StaticResource NavButtonStyle}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <iconPacks:PackIconMaterial
+                                                    Width="16"
+                                                    Height="16"
+                                                    Foreground="{StaticResource PrimaryBrush}"
+                                                    Kind="ClipboardList" />
+                                                <TextBlock
+                                                    Width="145"
+                                                    Height="37"
+                                                    TextWrapping="Wrap">
+                                                    <Run Text="Informe de revision de" />
+                                                    <LineBreak />
+                                                    <Run Text="  toma de inventario" />
+                                                    <LineBreak />
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </Button>
+                                        <Button Click="Button_InfPrecisionDisponibilidad" Style="{StaticResource NavButtonStyle}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <iconPacks:PackIconMaterial
+                                                    Width="16"
+                                                    Height="16"
+                                                    Foreground="{StaticResource PrimaryBrush}"
+                                                    Kind="ClipboardList" />
+                                                <TextBlock
+                                                    Width="145"
+                                                    Height="37"
+                                                    TextWrapping="Wrap">
+                                                    <Run Text="Informe de precision" />
+                                                    <LineBreak />
+                                                    <Run Text="  y disponibilidad" />
+                                                    <LineBreak />
+                                                </TextBlock>
+                                            </StackPanel>
+                                        </Button>
+                                    </StackPanel>
+                                </Expander>
+
+                                <!--  Fin Expander de informes  -->
+                                <Button Click="Button_RespaldoSaldos" Style="{StaticResource NavButtonStyle}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <iconPacks:PackIconMaterial
+                                            Width="16"
+                                            Height="16"
+                                            Foreground="{StaticResource PrimaryBrush}"
+                                            Kind="DatabaseExport" />
+                                        <TextBlock
+                                            Width="145"
+                                            Height="37"
+                                            TextWrapping="Wrap">
+                                            <Run Text=" Respaldo de saldos" />
+                                            <LineBreak />
+                                            <Run Text="  por seleccion" />
+                                            <LineBreak />
+                                        </TextBlock>
+                                    </StackPanel>
+                                </Button>
+                                <Button Click="Button_ArchivoCapturador" Style="{StaticResource NavButtonStyle}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <iconPacks:PackIconMaterial
+                                            Width="16"
+                                            Height="16"
+                                            Foreground="{StaticResource PrimaryBrush}"
+                                            Kind="FileExport" />
+                                        <TextBlock
+                                            Width="145"
+                                            Height="37"
+                                            TextWrapping="Wrap">
+                                            <Run Text=" Generacion de archivo" />
+                                            <LineBreak />
+                                            <Run Text="  para capturador" />
+                                            <LineBreak />
+                                        </TextBlock>
+                                    </StackPanel>
+                                </Button>
+                                <Button Click="Button_FormTomaInventario" Style="{StaticResource NavButtonStyle}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <iconPacks:PackIconMaterial
+                                            Width="16"
+                                            Height="16"
+                                            Foreground="{StaticResource PrimaryBrush}"
+                                            Kind="ClipboardEdit" />
+                                        <TextBlock
+                                            Width="145"
+                                            Height="37"
+                                            TextWrapping="Wrap">
+                                            <Run Text=" Ingreso de formulario" />
+                                            <LineBreak />
+                                            <Run Text="  toma de inventario" />
+                                            <LineBreak />
+                                        </TextBlock>
+                                    </StackPanel>
+                                </Button>
+                                <Button Click="Button_CargaInventario" Style="{StaticResource NavButtonStyle}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <iconPacks:PackIconMaterial
+                                            Width="16"
+                                            Height="16"
+                                            Foreground="{StaticResource PrimaryBrush}"
+                                            Kind="DatabaseImport" />
+                                        <TextBlock
+                                            Width="145"
+                                            Height="37"
+                                            TextWrapping="Wrap">
+                                            <Run Text=" Carga de inventario" />
+                                        </TextBlock>
+                                    </StackPanel>
+                                </Button>
+                                <Button Click="Button_AjustesSegunRecuento" Style="{StaticResource NavButtonStyle}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <iconPacks:PackIconMaterial
+                                            Width="16"
+                                            Height="16"
+                                            Foreground="{StaticResource PrimaryBrush}"
+                                            Kind="WrenchClock" />
+                                        <TextBlock
+                                            Width="145"
+                                            Height="37"
+                                            TextWrapping="Wrap">
+                                            <Run Text=" Ajustes de vale segun" />
+                                            <LineBreak />
+                                            <Run Text="  recuento" />
+                                            <LineBreak />
+                                        </TextBlock>
+                                    </StackPanel>
+                                </Button>
+                                <Button Click="Button_DifEntreInventarios" Style="{StaticResource NavButtonStyle}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <iconPacks:PackIconMaterial
+                                            Width="16"
+                                            Height="16"
+                                            Foreground="{StaticResource PrimaryBrush}"
+                                            Kind="WrenchClock" />
+                                        <TextBlock
+                                            Width="145"
+                                            Height="37"
+                                            TextWrapping="Wrap">
+                                            <Run Text=" Diferencias entre" />
+                                            <LineBreak />
+                                            <Run Text="  inventarios" />
+                                            <LineBreak />
+                                        </TextBlock>
+                                    </StackPanel>
+                                </Button>
+                                <Button Click="Button_ConsultaInventario" Style="{StaticResource NavButtonStyle}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <iconPacks:PackIconMaterial
+                                            Width="16"
+                                            Height="16"
+                                            Foreground="{StaticResource PrimaryBrush}"
+                                            Kind="Magnify" />
+                                        <TextBlock
+                                            Width="145"
+                                            Height="37"
+                                            TextWrapping="Wrap">
+                                            <Run Text=" Consulta de Inventario" />
+                                        </TextBlock>
+                                    </StackPanel>
+                                </Button>
+                                <Button Click="Button_CierreInventario" Style="{StaticResource NavButtonStyle}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <iconPacks:PackIconMaterial
+                                            Width="16"
+                                            Height="16"
+                                            Foreground="{StaticResource PrimaryBrush}"
+                                            Kind="LockCheck" />
+                                        <TextBlock
+                                            Width="145"
+                                            Height="37"
+                                            TextWrapping="Wrap">
+                                            <Run Text=" Cierre de inventario" />
+                                        </TextBlock>
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+                        </Expander>
+
+
+
+                        <Button Content="⚙️  Configuración" Style="{StaticResource NavButtonStyle}" />
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!--  Pie  -->
+                <StackPanel Margin="12" DockPanel.Dock="Bottom">
+                    <Separator Foreground="#E5E7EB" />
+                    <TextBlock
+                        Margin="4"
+                        FontSize="11"
+                        Foreground="#6B7280"
+                        Text="v1.0 • BackOffice" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!--  📊 Contenido principal  -->
+        <Grid Grid.Column="1" Background="{StaticResource MainBackground}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="60" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!--  Cabecera  -->
+            <Border
+                Grid.Row="0"
+                Padding="20,8"
+                CornerRadius="0,0,8,8">
+                <!--  Fondo degradado azul-púrpura con sombra  -->
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Offset="0" Color="#3884FF" />
+                        <GradientStop Offset="1" Color="#99BFFF" />
+
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Border.Effect>
+                    <DropShadowEffect
+                        BlurRadius="6"
+                        Opacity="0.2"
+                        ShadowDepth="2"
+                        Color="Black" />
+                </Border.Effect>
+
+                <DockPanel HorizontalAlignment="Left" VerticalAlignment="Center">
+
+                    <!--  Título Dashboard a la izquierda  -->
+                    <TextBlock
+                        Margin="0,-5,4,0"
+                        FontSize="20"
+                        FontWeight="SemiBold"
+                        Foreground="White"
+                        Text="Sial Store" />
+
+                    <!--  Panel derecho con usuario, indicadores, estado y menú  -->
+                    <StackPanel
+                        VerticalAlignment="Center"
+                        DockPanel.Dock="Right"
+                        Orientation="Horizontal">
+
+                        <!--  Estado online/offline  -->
+                        <Ellipse
+                            Width="12"
+                            Height="12"
+                            Margin="10,0,4,0"
+                            VerticalAlignment="Center"
+                            Fill="Green" />
+                        <TextBlock
+                            Margin="0,0,12,0"
+                            VerticalAlignment="Center"
+                            FontSize="12"
+                            Foreground="White"
+                            Text="Online" />
+
+                        <!--  Nombre de usuario  -->
+                        <TextBlock
+                            Margin="0,0,12,0"
+                            VerticalAlignment="Center"
+                            FontWeight="SemiBold"
+                            Foreground="#FDE68A"
+                            Text="Karen Vargas" />
+
+                        <!--  Mini indicadores de resumen rápido  -->
+                        <Border
+                            Margin="0,0,6,0"
+                            Padding="6,2"
+                            Background="#2563EB"
+                            CornerRadius="4">
+                            <TextBlock
+                                FontSize="12"
+                                Foreground="White"
+                                Text="Ventas no procesadas: 5" />
+                        </Border>
+                        <Border
+                            Margin="0,0,6,0"
+                            Padding="6,2"
+                            Background="#2563EB"
+                            CornerRadius="4">
+                            <TextBlock
+                                FontSize="12"
+                                Foreground="White"
+                                Text="Alertas inventario: 2" />
+                        </Border>
+
+                    </StackPanel>
+
+                </DockPanel>
+            </Border>
+
+
+            <!--  Frame dinámico  -->
+            <Frame
+                x:Name="MainContentFrame"
+                Grid.Row="1"
+                NavigationUIVisibility="Hidden" />
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,116 @@
+﻿<Page
+    x:Class="SialStore.VendedoresView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="Mantenedor de Vendedores"
+    d:DesignHeight="600"
+    d:DesignWidth="900"
+    Background="{StaticResource MainBackgroundBrush}"
+    mc:Ignorable="d">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!--  Título  -->
+        <TextBlock Style="{StaticResource FormTitle}" Text="Listado de Vendedores" />
+
+        <!--  Contenedor principal  -->
+        <Border
+            Grid.Row="1"
+            Padding="20"
+            Background="{StaticResource CardBackgroundBrush}"
+            BorderBrush="#CCC"
+            BorderThickness="1"
+            CornerRadius="10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <!--  Botones + Búsqueda  -->
+                    <RowDefinition Height="*" />
+                    <!--  DataGrid  -->
+                </Grid.RowDefinitions>
+
+                <!--  Barra de búsqueda  -->
+                <Grid Grid.Row="0" Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="120" />
+                        <ColumnDefinition Width="150" />
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock
+                        x:Name="lblNombre"
+                        VerticalAlignment="Center"
+                        Style="{StaticResource FormLabel}"
+                        Text="Nombre:" />
+                    <TextBox
+                        x:Name="tbBuscar"
+                        Grid.Column="1"
+                        Margin="5"
+                        Style="{StaticResource FormTextBoxStyle}"
+                        PreviewTextInput="tbBuscar_PreviewTextInput"
+                        KeyDown="tbBuscar_KeyDown"
+                         />
+
+
+                    <Button
+                        x:Name="btn_Listar"
+                        Grid.Column="2"
+                        Width="100"
+                        Click="BtnListar_Click"
+                        Content="Buscar"
+                        Style="{StaticResource FormButtonStyle}" />
+
+                    <CheckBox
+                        x:Name="chkPorCodigo"
+                        Grid.Column="3"
+                        VerticalAlignment="Center"
+                        Content="Por Código"
+                        Checked="chkPorCodigo_Checked"
+                        Unchecked="chkPorCodigo_Unchecked" />
+                </Grid>
+
+                <!--  📊 DataGrid estandarizado para vendedores  -->
+                <DataGrid
+                    x:Name="dgVendedores"
+                    Grid.Row="1"
+                    Margin="0,10,0,0"
+                    AutoGenerateColumns="False"
+                    CanUserAddRows="False"
+                    HeadersVisibility="Column"
+                    Style="{StaticResource DataGridStandardStyle}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn
+                            Width="100"
+                            Binding="{Binding codigovendedor}"
+                            Header="Código" />
+                        <DataGridTextColumn
+                            Width="*"
+                            Binding="{Binding nombrevendedor}"
+                            Header="Nombre" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+
+        <!--  Botón Cerrar abajo  -->
+        <StackPanel
+            Grid.Row="2"
+            Margin="0,20,0,0"
+            HorizontalAlignment="Right"
+            Orientation="Horizontal">
+            <Button
+                Width="100"
+                Click="BtnCerrar_Click"
+                Content="Cerrar"
+                Style="{StaticResource CloseButtonStyle}" />
+        </StackPanel>
+    </Grid>
+</Page>

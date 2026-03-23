@@ -1,0 +1,38 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Assets\buscar_cliente.ico" />
+    <None Remove="Assets\Busqueda_descripcion_producto.ico" />
+    <None Remove="Assets\codigo-de-barras.ico" />
+    <None Remove="Assets\filter_icon.ico" />
+    <None Remove="Assets\logo_advicom.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.105.0" />
+    <PackageReference Include="MahApps.Metro.IconPacks" Version="6.2.1" />
+    <PackageReference Include="MahApps.Metro.IconPacks.Material" Version="6.2.1" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\buscar_cliente.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Assets\Busqueda_descripcion_producto.ico" />
+    <Resource Include="Assets\codigo-de-barras.ico" />
+    <Resource Include="Assets\filter_icon.ico" />
+    <Resource Include="Assets\logo_advicom.png" />
+  </ItemGroup>
+
+  
+
+</Project>

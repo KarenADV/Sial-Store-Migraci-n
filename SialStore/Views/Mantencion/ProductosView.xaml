@@ -1,0 +1,170 @@
+﻿<Page
+    x:Class="SialStore.ProductosView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="Productos"
+    d:DesignHeight="600"
+    d:DesignWidth="900"
+    Background="{StaticResource MainBackgroundBrush}"
+    mc:Ignorable="d">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!--  Título  -->
+        <TextBlock Style="{StaticResource FormTitle}" Text="Consulta de Productos y Precios" />
+
+        <!--  Contenedor principal  -->
+        <Border
+            Grid.Row="1"
+            Padding="15"
+            Background="{StaticResource CardBackgroundBrush}"
+            BorderBrush="#CCC"
+            BorderThickness="1"
+            CornerRadius="10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <!--  Botones de acción a la derecha  -->
+                <StackPanel
+                    Margin="0,0,0,10"
+                    HorizontalAlignment="Right"
+                    Orientation="Horizontal">
+                    <Button
+                        Width="100"
+                        Margin="0,0,10,0"
+                        Click="BtnFiltros_Click"
+                        Content="Filtros"
+                        Style="{StaticResource FormButtonStyle}" />
+                    <Button
+                        x:Name="btn_exportar"
+                        Width="130"
+                        Margin="0,0,10,0"
+                        Click="BtnExportarExcel_Click"
+                        Content="Exportar Excel"
+                        IsEnabled="False"
+                        Style="{StaticResource ExcelButtonStyle}" />
+
+                </StackPanel>
+
+                <!--  📊 DataGrid estandarizado para productos  -->
+                <DataGrid
+                    x:Name="dgProductos"
+                    Grid.Row="1"
+                    IsReadOnly="True"
+                    ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                    ScrollViewer.VerticalScrollBarVisibility="Auto"
+                    Style="{StaticResource DataGridStandardStyle}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn
+                            Width="*"
+                            Binding="{Binding codint_ma}"
+                            Header="Código Interno" />
+                        <DataGridTextColumn
+                            Width="*"
+                            Binding="{Binding clase_ma}"
+                            Header="Clase" />
+                        <DataGridTextColumn
+                            Width="*"
+                            Binding="{Binding marca_ma}"
+                            Header="Marca" />
+                        <DataGridTextColumn
+                            Width="*"
+                            Binding="{Binding linea_ma}"
+                            Header="Línea" />
+                        <DataGridTextColumn
+                            Width="2*"
+                            Binding="{Binding nomlar_ce}"
+                            Header="Descripción" />
+                        <DataGridTextColumn
+                            Width="1.5*"
+                            Binding="{Binding codean_ce}"
+                            Header="Código Barra" />
+                        <DataGridTextColumn
+                            Width="*"
+                            Binding="{Binding temporada_ma}"
+                            Header="Temporada" />
+                        <DataGridTextColumn
+                            Width="*"
+                            Binding="{Binding temporada_comercial}"
+                            Header="Temp. Comercial" />
+                        <DataGridTextColumn
+                            Width="*"
+                            Binding="{Binding prenda_ma}"
+                            Header="Prenda" />
+                        <DataGridTextColumn
+                            Width="*"
+                            Binding="{Binding precio_pl, StringFormat={}{0:C0}}"
+                            ElementStyle="{StaticResource RightAlignedCellStyle}"
+                            Header="Precio" />
+                    </DataGrid.Columns>
+                </DataGrid>
+
+
+                <!--  Overlay de carga  -->
+                <Border
+                    x:Name="txtCargando"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    Panel.ZIndex="10"
+                    Background="#AAFFFFFF"
+                    Visibility="Collapsed">
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        FontSize="16"
+                        FontWeight="SemiBold"
+                        Foreground="{StaticResource PrimaryBrush}"
+                        Text="Cargando productos..." />
+                </Border>
+            </Grid>
+        </Border>
+
+        <!--  Paginación  -->
+        <StackPanel
+            Grid.Row="2"
+            Margin="0,10,0,0"
+            HorizontalAlignment="Center"
+            Orientation="Horizontal"
+            x:Name="paginacionPanel"
+            Visibility="Collapsed">
+            <Button
+                x:Name="btnPaginaAnterior"
+                Width="80"
+                Click="BtnPaginaAnterior_Click"
+                Content="Anterior"
+                Style="{StaticResource FormButtonStyle}" />
+            <TextBlock
+                x:Name="txtPaginaActual"
+                Margin="5"
+                VerticalAlignment="Center"
+                Text="Página 1" />
+            <Button
+                x:Name="btnPaginaSiguiente"
+                Width="80"
+                Click="BtnPaginaSiguiente_Click"
+                Content="Siguiente"
+                Style="{StaticResource FormButtonStyle}" />
+        </StackPanel>
+        <StackPanel
+            Grid.Row="2"
+            Margin="0,10,0,0"
+            HorizontalAlignment="Right">
+            <Button
+                Width="120"
+                Click="BtnCerrar_Click"
+                Content="Cerrar"
+                Style="{StaticResource CloseButtonStyle}" />
+        </StackPanel>
+
+    </Grid>
+</Page>

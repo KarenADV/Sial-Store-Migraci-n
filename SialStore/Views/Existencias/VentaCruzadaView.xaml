@@ -1,0 +1,268 @@
+﻿<Page
+    x:Class="SialStore.VentaCruzadaView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+    Title="Gestión Venta Cruzada"
+    Background="{StaticResource MainBackgroundBrush}"
+    FontFamily="Segoe UI">
+
+    <Border
+        Padding="10"
+        Background="White"
+        BorderBrush="#DDD"
+        BorderThickness="1"
+        CornerRadius="10">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <!--  Filtros  -->
+                <RowDefinition Height="*" />
+                <!--  Grilla principal  -->
+                <RowDefinition Height="Auto" />
+                <!--  Detalle  -->
+                <RowDefinition Height="Auto" />
+                <!--  Guía  -->
+                <RowDefinition Height="Auto" />
+                <!--  Botones  -->
+            </Grid.RowDefinitions>
+
+            <!--  🔹 Filtros  -->
+            <Grid Margin="0,0,0,15">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <!--  0: Fecha Inicial label  -->
+                    <ColumnDefinition Width="Auto" />
+                    <!--  1: Fecha Inicial picker  -->
+                    <ColumnDefinition Width="Auto" />
+                    <!--  2: Fecha Final label  -->
+                    <ColumnDefinition Width="Auto" />
+                    <!--  3: Fecha Final picker  -->
+                    <ColumnDefinition Width="Auto" />
+                    <!--  4: Consultar  -->
+                    <ColumnDefinition Width="Auto" />
+                    <!--  5: Exportar  -->
+                    <ColumnDefinition Width="Auto" />
+                    <!--  6: Procesar (agregado)  -->
+                    <ColumnDefinition Width="Auto" />
+                    <!--  7: Espacio flexible  -->
+                    <ColumnDefinition Width="Auto" />
+                    <!--  8: Emitir Guía(s)  -->
+                </Grid.ColumnDefinitions>
+
+                <TextBlock
+                    Grid.Column="0"
+                    Margin="0,0,5,0"
+                    VerticalAlignment="Center"
+                    Text="Fecha Inicial:" />
+
+                <DatePicker
+                    x:Name="dpFechaInicial"
+                    Grid.Column="1"
+                    Width="150"
+                    Margin="0,0,10,0"
+                    SelectedDate="{x:Static sys:DateTime.Now}"
+                    Style="{StaticResource FormDatePickerStyle}" />
+
+                <TextBlock
+                    Grid.Column="2"
+                    Margin="0,0,5,0"
+                    VerticalAlignment="Center"
+                    Text="Fecha Final:" />
+
+                <DatePicker
+                    x:Name="dpFechaFinal"
+                    Grid.Column="3"
+                    Width="150"
+                    Margin="0,0,10,0"
+                    SelectedDate="{x:Static sys:DateTime.Now}"
+                    Style="{StaticResource FormDatePickerStyle}" />
+
+                <Button
+                    Grid.Column="4"
+                    Click="BtnConsultar_Click"
+                    Content="Consultar"
+                    Style="{StaticResource ConsultarButtonStyle}" />
+
+                <Button
+                    Grid.Column="5"
+                    Click="BtnExportar_Click"
+                    Style="{StaticResource ExcelButtonStyle}" />
+
+                <!--  Botón Procesar agregado  -->
+                <Button
+                    Grid.Column="6"
+                    Width="100"
+                    Click="BtnProcesar_Click"
+                    Content="Procesar"
+                    Style="{StaticResource FormButtonStyle}" />
+
+                <Button
+                    Grid.Column="8"
+                    Width="130"
+                    Click="BtnEmitirGuia_Click"
+                    Content="Emitir Guía(s)"
+                    Style="{StaticResource FormButtonStyle}" />
+            </Grid>
+
+
+            <!--  🔹 Grilla principal  -->
+            <GroupBox
+                Grid.Row="1"
+                Margin="0,0,0,10"
+                Header="Información General">
+                <DataGrid
+                    x:Name="dgPrincipal"
+                    Margin="5"
+                    AutoGenerateColumns="False"
+                    IsReadOnly="True"
+                    SelectionChanged="dgInformacion_SelectionChanged"
+                    Style="{StaticResource DataGridStandardStyle}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn
+                            Width="60"
+                            Binding="{Binding Item}"
+                            Header="Item" />
+                        <DataGridTextColumn
+                            Width="100"
+                            Binding="{Binding Folio}"
+                            Header="Folio" />
+                        <DataGridTextColumn
+                            Width="150"
+                            Binding="{Binding LocalVenta}"
+                            Header="Local Venta" />
+                        <DataGridTextColumn
+                            Width="120"
+                            Binding="{Binding FechaVenta}"
+                            Header="Fecha Venta" />
+                        <DataGridTextColumn
+                            Width="100"
+                            Binding="{Binding TipoDocumento}"
+                            Header="Tipo Doc." />
+                        <DataGridTextColumn
+                            Width="120"
+                            Binding="{Binding NroTransaccion}"
+                            Header="Nro. Transacción" />
+                        <DataGridTextColumn
+                            Width="150"
+                            Binding="{Binding Estado}"
+                            Header="Estado" />
+                        <DataGridTextColumn
+                            Width="100"
+                            Binding="{Binding PIN}"
+                            Header="PIN" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </GroupBox>
+
+            <!--  🔹 Detalle  -->
+            <GroupBox
+                Grid.Row="2"
+                Margin="0,0,0,10"
+                Header="Detalle">
+                <DataGrid
+                    x:Name="dgDetalle"
+                    Margin="5"
+                    AutoGenerateColumns="False"
+                    IsReadOnly="True"
+                    Style="{StaticResource DataGridStandardStyle}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn
+                            Width="60"
+                            Binding="{Binding Item}"
+                            Header="Item" />
+                        <DataGridTextColumn
+                            Width="150"
+                            Binding="{Binding SKU}"
+                            Header="SKU" />
+                        <DataGridTextColumn
+                            Width="150"
+                            Binding="{Binding Barra}"
+                            Header="Barra" />
+                        <DataGridTextColumn
+                            Width="350"
+                            Binding="{Binding Descripcion}"
+                            Header="Descripción" />
+                        <DataGridTextColumn
+                            Width="100"
+                            Binding="{Binding Unidades}"
+                            Header="Unidades" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </GroupBox>
+
+            <!--  🔹 Documentos guía  -->
+            <GroupBox
+                Grid.Row="3"
+                Margin="0,0,0,10"
+                Header="Documentos para Imprimir - Label">
+                <DataGrid
+                    x:Name="dgGuias"
+                    Margin="5"
+                    AutoGenerateColumns="False"
+                    IsReadOnly="True"
+                    Style="{StaticResource DataGridStandardStyle}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn
+                            Width="60"
+                            Binding="{Binding Item}"
+                            Header="Item" />
+                        <DataGridTextColumn
+                            Width="120"
+                            Binding="{Binding NumeroGuia}"
+                            Header="Número Guía" />
+                        <DataGridTextColumn
+                            Width="100"
+                            Binding="{Binding Folio}"
+                            Header="Folio" />
+                        <DataGridTextColumn
+                            Width="150"
+                            Binding="{Binding EstadoDoc}"
+                            Header="Estado Doc." />
+                        <DataGridTextColumn
+                            Width="150"
+                            Binding="{Binding EstadoImpresion}"
+                            Header="Estado Impresión" />
+                        <DataGridTextColumn
+                            Width="150"
+                            Binding="{Binding EstadoLabel}"
+                            Header="Estado Label" />
+                        <DataGridHyperlinkColumn
+                            Width="250"
+                            Binding="{Binding LinkLabel}"
+                            Header="Reimprime Label" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </GroupBox>
+            <!--  🔹 Texto inferior  -->
+            <Grid Grid.Row="4" Margin="0,10,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock
+                    Grid.Column="0"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Foreground="Gray"
+                    Text="Doble click: generar label - reimpresión" />
+
+                <Button
+                    x:Name="BtnCancelar"
+                    Grid.Column="1"
+                    Width="100"
+                    Margin="0,0,10,0"
+                    HorizontalAlignment="Right"
+                    Click="BtnCancelar_Click"
+                    Content="Cancelar"
+                    IsEnabled="False"
+                    Style="{StaticResource CloseButtonStyle}" />
+
+            </Grid>
+
+
+
+        </Grid>
+    </Border>
+</Page>

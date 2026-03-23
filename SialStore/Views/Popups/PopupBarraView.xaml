@@ -1,0 +1,69 @@
+﻿<Window
+    x:Class="SialStore.PopupBarraView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Buscar por Código de Barra"
+    Width="500"
+    Height="250"
+    Background="{StaticResource MainBackgroundBrush}"
+    Icon="pack://application:,,,/SialStore;component/Assets/codigo-de-barras.ico"
+    ResizeMode="NoResize"
+    WindowStartupLocation="CenterOwner">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <!--  Label  -->
+            <RowDefinition Height="Auto" />
+            <!--  TextBox  -->
+            <RowDefinition Height="*" />
+            <!--  Spacer  -->
+            <RowDefinition Height="Auto" />
+            <!--  Botones  -->
+        </Grid.RowDefinitions>
+
+        <!--  Label  -->
+        <TextBlock
+            Margin="0,0,0,5"
+            FontWeight="SemiBold"
+            Foreground="{StaticResource PrimaryBrush}"
+            Text="Ingrese código de barra:" />
+
+        <!--  TextBox dentro de Border  -->
+        <Border
+            Grid.Row="1"
+            Margin="0,0,0,10"
+            Padding="5"
+            Background="White"
+            BorderBrush="#CCC"
+            BorderThickness="1"
+            CornerRadius="6">
+            <TextBox
+                Name="txtCodigoBarra"
+                Height="30"
+                VerticalContentAlignment="Center"
+                KeyDown="txtCodigoBarra_KeyDown"
+                Style="{StaticResource FormTextBoxStyle}" />
+        </Border>
+
+        <!--  Botones  -->
+        <StackPanel
+            Grid.Row="3"
+            Margin="0,10,0,0"
+            HorizontalAlignment="Right"
+            Orientation="Horizontal">
+            <Button
+                Width="80"
+                Margin="5,0"
+                Click="BtnBuscar_Click"
+                Content="Buscar"
+                Style="{StaticResource FormButtonStyle}" />
+            <Button
+                Width="80"
+                Margin="5,0"
+                Click="BtnCancelar_Click"
+                Content="Cancelar"
+                Style="{StaticResource CloseButtonStyle}" />
+        </StackPanel>
+    </Grid>
+</Window>

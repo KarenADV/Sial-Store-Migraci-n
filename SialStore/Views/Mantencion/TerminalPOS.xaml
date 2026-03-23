@@ -1,0 +1,165 @@
+﻿<Page
+    x:Class="SialStore.Views.TerminalPOS"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="TerminalPOS"
+    d:DesignHeight="600"
+    d:DesignWidth="900"
+    Background="{StaticResource MainBackgroundBrush}"
+    Loaded="Page_Loaded"
+    mc:Ignorable="d">
+
+    <!--  === CONTENIDO ===  -->
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <!--  Título  -->
+            <RowDefinition Height="Auto" />
+            <!--  Formulario  -->
+            <RowDefinition Height="*" />
+            <!--  DataGrid  -->
+            <RowDefinition Height="Auto" />
+            <!--  Botones  -->
+        </Grid.RowDefinitions>
+
+        <!--  Título  -->
+        <TextBlock Style="{StaticResource FormTitle}" Text="Terminales POS" />
+
+        <!--  FORMULARIO  -->
+        <Border Grid.Row="1" Style="{StaticResource StandardFormContainer}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="150" />
+                    <ColumnDefinition Width="300" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!--  Número Caja  -->
+                <TextBlock
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Style="{StaticResource FormLabel}"
+                    Text="Número Caja:" />
+
+                <TextBox
+                    x:Name="tbNumeroCaja"
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    KeyDown="tbNumeroCaja_KeyDown"
+                    TextChanged="ValidarCampos" 
+                    Style="{StaticResource FormTextBoxStyle}" />
+
+                <!--  BOTONES A LA DERECHA DE NÚMERO CAJA  -->
+                <StackPanel
+                    Grid.Row="0"
+                    Grid.Column="2"
+                    Margin="10,0,0,0"
+                    HorizontalAlignment="Right"
+                    Orientation="Horizontal">
+
+                    <Button
+                        x:Name="BtnGrabar"
+                        Click="Button_Click"
+                        Content="Grabar"
+                        Style="{StaticResource SaveButtonStyle}" />
+                    <Button
+                            x:Name="Btn_Limpiar"
+                            Click="Limpiar_Click"
+                            Content="Eliminar"
+                            Style="{StaticResource ClearButtonStyle}" />
+
+                    <Button
+                        x:Name="BtnEliminar"
+                        Click="Eliminar_Click"
+                        Content="Eliminar"
+                        Style="{StaticResource CloseButtonStyle}" />
+                </StackPanel>
+
+                <!--  IP POS  -->
+                <TextBlock
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    Style="{StaticResource FormLabel}"
+                    Text="IP POS:" />
+
+                <TextBox
+                    x:Name="tbIpPos"
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    KeyDown="tbIpPos_KeyDown"
+                    TextChanged="ValidarCampos" 
+                    Style="{StaticResource FormTextBoxStyle}" />
+
+                <!--  Estado  -->
+                <TextBlock
+                    Grid.Row="2"
+                    Grid.Column="0"
+                    Style="{StaticResource FormLabel}"
+                    Text="Estado:" />
+
+                <ComboBox
+                    x:Name="cbEstado"
+                    Grid.Row="2"
+                    Grid.Column="1"
+                    Style="{StaticResource FormComboBoxStyle}">
+                    <ComboBoxItem Content="Activa" Tag="1" IsSelected="True"/>
+                    <ComboBoxItem Content="Inactiva" Tag="0" />
+                    <ComboBoxItem Content="Eliminada" Tag="2" />
+                </ComboBox>
+            </Grid>
+        </Border>
+
+
+        <!--  TABLA  -->
+        <Border
+            Grid.Row="2"
+            Margin="0,20,0,0"
+            Style="{StaticResource StandardFormContainer}">
+            <DataGrid
+                x:Name="dgTerminales"
+                AlternatingRowBackground="#F7F9FB"
+                AutoGenerateColumns="False"
+                CanUserAddRows="False"
+                GridLinesVisibility="All"
+                HeadersVisibility="Column"
+                IsReadOnly="True"
+                MouseDoubleClick="dgTerminales_MouseDoubleClick"
+                SelectionMode="Single">
+                <DataGrid.Columns>
+                    <DataGridTextColumn
+                        Width="*"
+                        Binding="{Binding NumeroCaja}"
+                        Header="Número Caja" />
+                    <DataGridTextColumn
+                        Width="*"
+                        Binding="{Binding IpPos}"
+                        Header="IP POS" />
+                    <DataGridTextColumn
+                        Width="*"
+                        Binding="{Binding Estado}"
+                        Header="Estado" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <Grid Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Button
+                Grid.Column="1"
+                HorizontalAlignment="Right"
+                Click="Cerrar_Click"
+                Style="{StaticResource CloseButtonStyle}" />
+        </Grid>
+    </Grid>
+</Page>
